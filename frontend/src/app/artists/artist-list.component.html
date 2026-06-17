@@ -1,0 +1,29 @@
+<h2>Artists</h2>
+
+<div *ngIf="loading()">Loading...</div>
+<div *ngIf="error()" style="color:red">{{ error() }}</div>
+
+<button *ngIf="isAuthenticated" (click)="openAdd()">Add Artist</button>
+
+<p *ngIf="!loading() && !error() && artists().length === 0">No artists found.</p>
+
+<table *ngIf="artists().length > 0">
+  <thead>
+    <tr>
+      <th>ID</th><th>Name</th><th>Country</th><th>Birth Year</th>
+      <th *ngIf="isAuthenticated">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let artist of artists()">
+      <td>{{ artist.id }}</td>
+      <td>{{ artist.name }}</td>
+      <td>{{ artist.country }}</td>
+      <td>{{ artist.birthYear }}</td>
+      <td *ngIf="isAuthenticated">
+        <button (click)="openEdit(artist)">Edit</button>
+        <button (click)="deleteArtist(artist.id)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,40 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# application-local.properties.example
+#
+# USAGE: copy this file to application-local.properties and fill in real values.
+#        application-local.properties is listed in .gitignore and must NEVER be
+#        committed to version control (spec BR9, BR10).
+#
+# Start the application with:
+#   mvn spring-boot:run -Dspring-boot.run.profiles=local
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Local test credentials — for local development ONLY
+# Never use in any shared, staging, or production environment (spec BR17)
+app.local.auth.username=REPLACE_WITH_LOCAL_TEST_USERNAME
+app.local.auth.password=REPLACE_WITH_LOCAL_TEST_PASSWORD
+
+# JWT signing secret
+# SECURITY: minimum 32 characters, randomly generated (spec BR3, CWE-327)
+# Example (do NOT use as-is): openssl rand -base64 32
+app.jwt.secret=REPLACE_WITH_AT_LEAST_32_CHARACTER_RANDOM_SECRET
+app.jwt.issuer=local-integration-test
+app.jwt.expiration-seconds=3600
+
+# ─── Database (H2 in-memory, PostgreSQL-compatible mode) ───
+spring.datasource.url=jdbc:h2:mem:musicdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+spring.datasource.driver-class-name=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+# JPA — ddl-auto=none because Flyway manages the schema
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.show-sql=false
+
+# Flyway
+spring.flyway.enabled=true
+spring.flyway.locations=classpath:db/migration
+
+# H2 console — local profile ONLY
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console

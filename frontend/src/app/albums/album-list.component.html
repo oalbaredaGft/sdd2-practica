@@ -1,0 +1,18 @@
+<h2>Albums</h2>
+<div *ngIf="loading()">Loading...</div>
+<div *ngIf="error()" style="color:red">{{ error() }}</div>
+<button *ngIf="isAuthenticated" (click)="openAdd()">Add Album</button>
+<p *ngIf="!loading() && !error() && albums().length === 0">No albums found.</p>
+<table *ngIf="albums().length > 0">
+  <thead><tr><th>ID</th><th>Title</th><th>Artist ID</th><th>Release Year</th><th>Genre ID</th><th *ngIf="isAuthenticated">Actions</th></tr></thead>
+  <tbody>
+    <tr *ngFor="let album of albums()">
+      <td>{{ album.id }}</td><td>{{ album.title }}</td><td>{{ album.artistId ?? '—' }}</td>
+      <td>{{ album.releaseYear }}</td><td>{{ album.genreId ?? '—' }}</td>
+      <td *ngIf="isAuthenticated">
+        <button (click)="openEdit(album)">Edit</button>
+        <button (click)="deleteAlbum(album.id)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

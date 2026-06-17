@@ -1,0 +1,17 @@
+<h2>Genres</h2>
+<div *ngIf="loading()">Loading...</div>
+<div *ngIf="error()" style="color:red">{{ error() }}</div>
+<button *ngIf="isAuthenticated" (click)="openAdd()">Add Genre</button>
+<p *ngIf="!loading() && !error() && genres().length === 0">No genres found.</p>
+<table *ngIf="genres().length > 0">
+  <thead><tr><th>ID</th><th>Name</th><th>Decade</th><th *ngIf="isAuthenticated">Actions</th></tr></thead>
+  <tbody>
+    <tr *ngFor="let genre of genres()">
+      <td>{{ genre.id }}</td><td>{{ genre.name }}</td><td>{{ genre.decade }}</td>
+      <td *ngIf="isAuthenticated">
+        <button (click)="openEdit(genre)">Edit</button>
+        <button (click)="deleteGenre(genre.id)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

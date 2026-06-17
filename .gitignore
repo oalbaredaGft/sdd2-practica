@@ -1,0 +1,65 @@
+# ──────────────────────────────────────────────────────────────────────
+# .gitignore — root of the repository
+# ──────────────────────────────────────────────────────────────────────
+
+# ───────────────── Credentials / Secrets ──────────────────────────────
+# application-local.properties contains test credentials and JWT secret.
+# It must NEVER be committed (spec BR9, BR10).
+**/application-local.properties
+
+# ───────────────── Java / Maven ───────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ───────────────── Node.js / Angular ──────────────────────────────────
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ───────────────── IDEs ───────────────────────────────────────────────
+.idea/
+*.iws
+*.iml
+*.ipr
+.classpath
+.project
+.settings/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ───────────────── Spring Boot / Runtime ─────────────────────────────
+*.log
+logs/
+spring-shell.log
+
+# ───────────────── Angular build output ───────────────────────────────
+frontend/dist/
+frontend/.angular/
+
+# ───────────────── Package manager lock files (keep package-lock.json) -
+# package-lock.json is intentionally tracked (reproducible builds)
+
+# ───────────────── Environment / local config ─────────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+
+# ───────────────── OS ──────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini

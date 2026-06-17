@@ -1,0 +1,57 @@
+<section>
+  <h2>Obtain Token</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label for="username-input">Username</label>
+      <input
+        id="username-input"
+        type="text"
+        data-testid="username-input"
+        placeholder="Username"
+        formControlName="username"
+        autocomplete="off"
+      />
+    </div>
+
+    <div>
+      <label for="password-input">Password</label>
+      <input
+        id="password-input"
+        type="password"
+        data-testid="password-input"
+        placeholder="Password"
+        formControlName="password"
+        autocomplete="current-password"
+      />
+    </div>
+
+    <button
+      type="submit"
+      data-testid="get-token-button"
+      [disabled]="isButtonDisabled"
+    >
+      Get Token
+    </button>
+
+    <!-- section1-spinner: Hidden por defecto, visible solo durante la petición HTTP -->
+    <span *ngIf="loading" data-testid="section1-spinner" class="spinner">Loading…</span>
+  </form>
+
+  <!-- token-output: siempre en DOM (Empty = visible con contenido vacío, no Hidden) -->
+  <div>
+    <label for="token-output-field">Token</label>
+    <input
+      id="token-output-field"
+      type="text"
+      data-testid="token-output"
+      [value]="tokenOutput"
+      readonly
+    />
+  </div>
+
+  <!-- section1-error: Hidden cuando null (ngIf=false), visible cuando hay mensaje -->
+  <div *ngIf="errorMsg !== null" data-testid="section1-error" class="error">
+    {{ errorMsg }}
+  </div>
+</section>

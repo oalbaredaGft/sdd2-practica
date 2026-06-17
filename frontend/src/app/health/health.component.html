@@ -1,0 +1,38 @@
+<section>
+  <h2>Health Check</h2>
+
+  <!-- token-input: editable manualmente; auto-relleno desde Section 1 en éxito -->
+  <div>
+    <label for="token-input-field">Bearer Token</label>
+    <input
+      id="token-input-field"
+      type="text"
+      data-testid="token-input"
+      placeholder="Paste or obtain a Bearer token above"
+      [formControl]="tokenControl"
+    />
+  </div>
+
+  <button
+    type="button"
+    data-testid="check-health-button"
+    [disabled]="isButtonDisabled"
+    (click)="onCheckHealth()"
+  >
+    Check Health
+  </button>
+
+  <!-- section2-spinner: Hidden por defecto, visible solo durante la petición HTTP -->
+  <span *ngIf="loading" data-testid="section2-spinner" class="spinner">Loading…</span>
+
+  <!-- status-indicator: SIEMPRE en DOM (Empty = visible con contenido vacío) -->
+  <div data-testid="status-indicator" class="status-indicator">{{ statusIndicator }}</div>
+
+  <!-- response-display: SIEMPRE en DOM; JSON.stringify pretty-print en éxito, vacío en error -->
+  <pre data-testid="response-display">{{ responseDisplay }}</pre>
+
+  <!-- section2-error: Hidden cuando null (ngIf=false), visible cuando hay mensaje -->
+  <div *ngIf="errorMsg !== null" data-testid="section2-error" class="error">
+    {{ errorMsg }}
+  </div>
+</section>
